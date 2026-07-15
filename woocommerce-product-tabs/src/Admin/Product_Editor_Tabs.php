@@ -256,6 +256,10 @@ class Product_Editor_Tabs implements Registerable, Standard_Service {
 				wp_die( 'Invalid request. Please try again.' );
 			}
 
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( 'You do not have permission to perform this action.' );
+			}
+
 			if ( ! Util::is_wpml_active() ) {
 				wp_safe_redirect( admin_url() );
 			}

@@ -445,6 +445,11 @@ class Plugin_License implements Registerable, License, Core_Service
         }
         return $has_moved;
     }
+    public function get_renewal_notice()
+    {
+        $info = $this->get_license_info();
+        return isset($info['renewal_notice']) ? $info['renewal_notice'] : '';
+    }
     public function get_renewal_url($apply_discount = \true)
     {
         $discount_string = $apply_discount ? \base64_decode(self::RENEWAL_STRING) : '';

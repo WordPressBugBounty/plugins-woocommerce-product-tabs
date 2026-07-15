@@ -2,6 +2,7 @@
 
 namespace Barn2\Plugin\WC_Product_Tabs_Free\Admin;
 
+use Barn2\Plugin\WC_Product_Tabs_Free\Dependencies\Lib\Admin\Help_Scout_Beacon;
 use Barn2\Plugin\WC_Product_Tabs_Free\Dependencies\Lib\Admin\Plugin_Promo;
 use Barn2\Plugin\WC_Product_Tabs_Free\Dependencies\Lib\Admin\Settings_API_Helper;
 use Barn2\Plugin\WC_Product_Tabs_Free\Dependencies\Lib\Plugin\Plugin;
@@ -41,6 +42,9 @@ class Admin_Controller implements Registerable, Standard_Service {
 
 		// Admin scripts
 		add_action( 'admin_enqueue_scripts', [ $this, 'settings_page_scripts' ] );
+
+		// The Beacon's edit.php hook is shared by every post type's list table, so restrict it to ours.
+		add_filter( 'barn2_helpscout_beacon_should_render', [ $this, 'limit_beacon_to_product_tabs_list' ], 10, 2 );
 	}
 
 	/**
@@ -51,6 +55,16 @@ class Admin_Controller implements Registerable, Standard_Service {
 		$this->add_service( 'settings_page', new Settings_Page( $this->plugin ) );
 		$this->add_service( 'single_tab', new Single_Tab() );
 		$this->add_service( 'product_editor_tabs', new Product_Editor_Tabs( $this->plugin->get_dir_path() ) );
+		$this->add_service(
+			'helpscout_beacon',
+			new Help_Scout_Beacon(
+				$this->plugin,
+				[
+					'screen_hooks' => [ 'admin_page_wta_settings', 'edit.php' ],
+					'capability'   => 'manage_options',
+				]
+			)
+		);
 	}
 
 	/**
@@ -94,6 +108,28 @@ class Admin_Controller implements Registerable, Standard_Service {
 		}
 
 		return $links;
+	}
+
+	/**
+	 * The edit.php hook_suffix is shared by every post type's list table, so only allow
+	 * the Beacon through on the Product Tabs list table, not Posts, Pages or other CPTs.
+	 *
+	 * @param bool   $should_render
+	 * @param string $plugin_slug
+	 * @return bool
+	 */
+	public function limit_beacon_to_product_tabs_list( $should_render, $plugin_slug ) {
+		if ( $plugin_slug !== $this->plugin->get_slug() ) {
+			return $should_render;
+		}
+
+		$screen = get_current_screen();
+
+		if ( $screen && $screen->base === 'edit' ) {
+			return $screen->id === 'edit-woo_product_tab';
+		}
+
+		return $should_render;
 	}
 
 	/**

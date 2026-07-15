@@ -57,23 +57,23 @@ class Single_Tab implements Registerable, Standard_Service {
 					if ( $selected_categories ) {
 						foreach ( $selected_categories as $category ) :
 							?>
-							<li data-term-id="<?php echo $category->term_id; ?>">
+							<li data-term-id="<?php echo esc_attr( $category->term_id ); ?>">
 								<span class="barn2-selected-list__tag">
 									<?php
 										printf(
 											'<span class="barn2-tag__text" id="barn2-tag__label-%s"><span class="screen-reader-text">%s</span><span aria-hidden="true">%s</span></span>',
-											$category->term_id,
-											$category->name,
-											$category->name
+											esc_attr( $category->term_id ),
+											esc_html( $category->name ),
+											esc_html( $category->name )
 										);
 									?>
-									<input type="hidden" name="wpt_category_list[]" value="<?php echo $category->term_id; ?>">
+									<input type="hidden" name="wpt_category_list[]" value="<?php echo esc_attr( $category->term_id ); ?>">
 
 									<?php
 										printf(
 											'<button type="button" aria-describedby="barn2-tag__label-%s" class="components-button barn2-tag__remove" id="barn2-remove-term" aria-label="%s">',
-											$category->term_id,
-											$category->name
+											esc_attr( $category->term_id ),
+											esc_attr( $category->name )
 										);
 										echo $times_svg_icon;
 										echo '</button>';
@@ -149,7 +149,7 @@ class Single_Tab implements Registerable, Standard_Service {
 
 		$wpt_conditions_category = '';
 		if ( isset( $_POST['wpt_category_list'] ) && ! empty( $_POST['wpt_category_list'] ) ) {
-			$wpt_conditions_category = $_POST['wpt_category_list'];
+			$wpt_conditions_category = array_map( 'absint', (array) $_POST['wpt_category_list'] );
 		}
 		if ( ! isset( $_POST['wpt_category_list'] ) ) {
 			delete_post_meta( $post_id, '_wpt_conditions_category' );

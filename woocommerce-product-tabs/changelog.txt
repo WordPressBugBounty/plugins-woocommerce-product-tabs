@@ -1,3 +1,15 @@
+= 2.1.15 =
+Release date 14 July 2026
+
+* New: Added the HelpScout beacon in the plugin settings
+* Dev: Updated the internal libraries and tested up to latest WordPress and WooCommerce version
+* Dev: Enhanced security features and added permission checks
+
+= 2.1.14 =
+Release date 20 May 2026
+
+* Dev: Tested up to WordPress 7.0 and WooCommerce 10.7.0
+
 = 2.1.13 =
 Release date 8 December 2025
 
