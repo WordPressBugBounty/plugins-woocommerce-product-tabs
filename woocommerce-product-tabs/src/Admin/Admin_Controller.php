@@ -4,6 +4,7 @@ namespace Barn2\Plugin\WC_Product_Tabs_Free\Admin;
 
 use Barn2\Plugin\WC_Product_Tabs_Free\Dependencies\Lib\Admin\Help_Scout_Beacon;
 use Barn2\Plugin\WC_Product_Tabs_Free\Dependencies\Lib\Admin\Plugin_Promo;
+use Barn2\Plugin\WC_Product_Tabs_Free\Dependencies\Lib\Admin\Sale_Notice;
 use Barn2\Plugin\WC_Product_Tabs_Free\Dependencies\Lib\Admin\Settings_API_Helper;
 use Barn2\Plugin\WC_Product_Tabs_Free\Dependencies\Lib\Plugin\Plugin;
 use Barn2\Plugin\WC_Product_Tabs_Free\Dependencies\Lib\Registerable;
@@ -45,6 +46,19 @@ class Admin_Controller implements Registerable, Standard_Service {
 
 		// The Beacon's edit.php hook is shared by every post type's list table, so restrict it to ours.
 		add_filter( 'barn2_helpscout_beacon_should_render', [ $this, 'limit_beacon_to_product_tabs_list' ], 10, 2 );
+
+		// The sale banner design shows the discount as "30% OFF".
+		add_filter( 'gettext_barn2-lib', [ $this, 'uppercase_sale_notice_off' ] );
+	}
+
+	/**
+	 * Uppercases "off" in the sale banner's discount wording (title and button).
+	 *
+	 * @param string $translation
+	 * @return string
+	 */
+	public function uppercase_sale_notice_off( $translation ) {
+		return str_replace( '%% off', '%% OFF', $translation );
 	}
 
 	/**
@@ -52,6 +66,18 @@ class Admin_Controller implements Registerable, Standard_Service {
 	 */
 	public function add_services() {
 		$this->add_service( 'plugin_promo', new Plugin_Promo( $this->plugin ) );
+		$this->add_service(
+			'sale_notice',
+			new Sale_Notice(
+				[
+					'plugin_slug' => 'woocommerce-product-tabs',
+					'plugin_file' => $this->plugin->get_file(),
+					'product_url' => 'https://barn2.com/wordpress-plugins/woocommerce-product-tabs/',
+					'pro_name'    => 'WooCommerce Product Tabs',
+					'screens'     => [ 'edit-woo_product_tab', 'admin_page_wta_settings' ],
+				]
+			)
+		);
 		$this->add_service( 'settings_page', new Settings_Page( $this->plugin ) );
 		$this->add_service( 'single_tab', new Single_Tab() );
 		$this->add_service( 'product_editor_tabs', new Product_Editor_Tabs( $this->plugin->get_dir_path() ) );
@@ -148,6 +174,15 @@ class Admin_Controller implements Registerable, Standard_Service {
 		if ( in_array( $screen->id, $screen_ids ) || ( $screen->id === 'product' && ! isset( $_GET['page'] ) ) ) {
 			wp_enqueue_style( $this->plugin_name . '-tab', plugin_dir_url( __DIR__ ) . '../assets/css/admin/tab.css', [], $this->version, 'all' );
 
+			// Artwork for the sale banner. Set here rather than in the stylesheet, so the build doesn't rewrite the paths.
+			wp_add_inline_style(
+				$this->plugin_name . '-tab',
+				sprintf(
+					'#barn2-sale-notice-woocommerce-product-tabs{--wta-sale-image-30:url("%1$s");--wta-sale-image-25:url("%2$s");}',
+					esc_url( $this->plugin->get_dir_url() . 'assets/images/bf2026-30-off.png' ),
+					esc_url( $this->plugin->get_dir_url() . 'assets/images/bf2026-25-off.png' )
+				)
+			);
 		}
 		if ( $screen->id === 'product' && ! isset( $_GET['page'] ) ) {
 			wp_enqueue_script( $this->plugin_name . '-product', plugin_dir_url( __DIR__ ) . '../assets/js/admin/product.js', [ 'jquery' ], $this->version, true );

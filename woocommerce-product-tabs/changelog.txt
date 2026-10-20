@@ -1,3 +1,9 @@
+= 2.1.16 =
+Release date 20 October 2026
+
+* Dev: Updated the internal libraries and tested up to the latest WooCommerce version
+* Dev: Added the Black Friday sale banner
+
 = 2.1.15 =
 Release date 14 July 2026
 

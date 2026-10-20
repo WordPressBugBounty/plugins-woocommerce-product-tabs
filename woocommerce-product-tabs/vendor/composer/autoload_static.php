@@ -26,6 +26,7 @@ class ComposerStaticInitdf4e5f2eb664b9ee609626af6b1cda76
         'Barn2\\Plugin\\WC_Product_Tabs_Free\\Dependencies\\Lib\\Admin\\Notice' => __DIR__ . '/../..' . '/dependencies/barn2/barn2-lib/src/Admin/Notice.php',
         'Barn2\\Plugin\\WC_Product_Tabs_Free\\Dependencies\\Lib\\Admin\\Notices' => __DIR__ . '/../..' . '/dependencies/barn2/barn2-lib/src/Admin/Notices.php',
         'Barn2\\Plugin\\WC_Product_Tabs_Free\\Dependencies\\Lib\\Admin\\Plugin_Promo' => __DIR__ . '/../..' . '/dependencies/barn2/barn2-lib/src/Admin/Plugin_Promo.php',
+        'Barn2\\Plugin\\WC_Product_Tabs_Free\\Dependencies\\Lib\\Admin\\Sale_Notice' => __DIR__ . '/../..' . '/dependencies/barn2/barn2-lib/src/Admin/Sale_Notice.php',
         'Barn2\\Plugin\\WC_Product_Tabs_Free\\Dependencies\\Lib\\Admin\\Settings_API_Helper' => __DIR__ . '/../..' . '/dependencies/barn2/barn2-lib/src/Admin/Settings_API_Helper.php',
         'Barn2\\Plugin\\WC_Product_Tabs_Free\\Dependencies\\Lib\\Admin\\Settings_Scripts' => __DIR__ . '/../..' . '/dependencies/barn2/barn2-lib/src/Admin/Settings_Scripts.php',
         'Barn2\\Plugin\\WC_Product_Tabs_Free\\Dependencies\\Lib\\Admin\\Settings_Util' => __DIR__ . '/../..' . '/dependencies/barn2/barn2-lib/src/Admin/Settings_Util.php',

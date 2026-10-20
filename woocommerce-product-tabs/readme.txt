@@ -4,8 +4,8 @@ Contributors: barn2media
 Tags: product tabs for woocommerce, woocommerce custom tabs, woocommerce tabs, woocommerce tab manager, woocommerce tabs plugin
 Requires PHP: 7.4
 Requires at least: 6.1
-Tested up to: 7.0
-Stable tag: 2.1.15
+Tested up to: 7.1.3
+Stable tag: 2.1.16
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Donate link: https://barn2.com
@@ -69,15 +69,15 @@ Use Product Tabs for WooCommerce with other Barn2 plugins to add extra features 
 = Using The WordPress Dashboard =
 
 1. Navigate to the 'Add New' Plugin Dashboard
-1. Select 'woocommerce-product-tabs.zip' from your computer
-1. Upload
-1. Activate the plugin on the WordPress Plugin Dashboard
+2. Select 'woocommerce-product-tabs.zip' from your computer
+3. Upload
+4. Activate the plugin on the WordPress Plugin Dashboard
 
 = Using FTP =
 
 1. Extract 'woocommerce-product-tabs.zip' to your computer
-1. Upload the 'woocommerce-product-tabs' directory to your 'wp-content/plugins' directory
-1. Activate the plugin on the WordPress Plugins dashboard
+2. Upload the 'woocommerce-product-tabs' directory to your 'wp-content/plugins' directory
+3. Activate the plugin on the WordPress Plugins dashboard
 
 == Frequently Asked Questions ==
 
@@ -130,11 +130,10 @@ Please report any security bugs through the [Patchstack Vulnerability Disclosure
 
 == Changelog ==
 
-= 2.1.15 =
-Release date 15 July 2026
+= 2.1.16 =
+Release date 20 October 2026
 
-* New: Added the HelpScout beacon in the plugin settings
-* Dev: Updated the internal libraries and tested up to latest WordPress and WooCommerce version
-* Dev: Enhanced security features and added permission checks
+* Dev: Updated the internal libraries and tested up to the latest WooCommerce version
+* Dev: Added the Black Friday sale banner
 
 See changelog.txt for more details.
