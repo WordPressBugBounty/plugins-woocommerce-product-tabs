@@ -92,6 +92,122 @@ final class Util {
 	}
 
 	/**
+	 * Get the tab post, preferring the tab ID over the slug.
+	 *
+	 * The slug can belong to tabs in more than one language, so when the ID is known it is always used.
+	 *
+	 * @param string $tab_slug The tab slug.
+	 * @param int    $tab_id   The tab ID, if known.
+	 *
+	 * @return \WP_Post|null
+	 */
+	public static function get_tab_post( $tab_slug, $tab_id = 0 ) {
+		if ( $tab_id ) {
+			$tab_post = get_post( (int) $tab_id );
+
+			if ( $tab_post instanceof \WP_Post && 'woo_product_tab' === $tab_post->post_type ) {
+				return $tab_post;
+			}
+		}
+
+		if ( ! $tab_slug ) {
+			return null;
+		}
+
+		$tab_post = get_page_by_path( $tab_slug, OBJECT, 'woo_product_tab' );
+
+		return $tab_post instanceof \WP_Post ? $tab_post : null;
+	}
+
+	/**
+	 * Get the categories a tab is limited to.
+	 *
+	 * A translated tab (e.g. with WPML) has no category limit of its own unless it was set by hand,
+	 * so in that case the limit of the original tab is used, with the categories mapped to the current language.
+	 *
+	 * @param int $tab_id The tab ID.
+	 *
+	 * @return array|string The category IDs, or an empty value if the tab has no category limit.
+	 */
+	public static function get_tab_condition_categories( $tab_id ) {
+		$categories = get_post_meta( $tab_id, '_wpt_conditions_category', true );
+
+		if ( ! empty( $categories ) || ! has_filter( 'wpml_object_id' ) ) {
+			return $categories;
+		}
+
+		$original_id = (int) apply_filters( 'wpml_object_id', $tab_id, 'woo_product_tab', false, apply_filters( 'wpml_default_language', null ) );
+
+		if ( ! $original_id || $original_id === (int) $tab_id ) {
+			return $categories;
+		}
+
+		$original_categories = get_post_meta( $original_id, '_wpt_conditions_category', true );
+
+		if ( empty( $original_categories ) || ! is_array( $original_categories ) ) {
+			return $categories;
+		}
+
+		$mapped = [];
+		foreach ( $original_categories as $category_id ) {
+			$translated_id = apply_filters( 'wpml_object_id', (int) $category_id, 'product_cat', false );
+
+			if ( $translated_id ) {
+				$mapped[] = (int) $translated_id;
+			}
+		}
+
+		// If none of the categories is translated, keep a limit that matches nothing, instead of showing the tab on every product.
+		return $mapped ? array_values( array_unique( $mapped ) ) : [ -1 ];
+	}
+
+	/**
+	 * Get the slug used in the product meta keys (`_wpt_field_` and `_wpt_override_`) of a tab.
+	 *
+	 * A product saves its own tab content under the slug of the tab. When the product is a translation
+	 * (e.g. with WPML), its meta is copied from the original product, so it is saved under the slug of
+	 * the original tab, which is different from the slug of the translated tab.
+	 *
+	 * @param \WP_Post $tab_post   The tab, in the current language.
+	 * @param int      $product_id The product ID.
+	 *
+	 * @return string The slug of the tab, or the slug of the original tab if the product only has data for that.
+	 */
+	public static function get_product_meta_tab_slug( $tab_post, $product_id ) {
+		$tab_slug = $tab_post->post_name;
+
+		if ( ! $product_id || self::product_has_tab_meta( $product_id, $tab_slug ) || ! has_filter( 'wpml_object_id' ) ) {
+			return $tab_slug;
+		}
+
+		$original_id = (int) apply_filters( 'wpml_object_id', $tab_post->ID, 'woo_product_tab', false, apply_filters( 'wpml_default_language', null ) );
+
+		if ( ! $original_id || $original_id === (int) $tab_post->ID ) {
+			return $tab_slug;
+		}
+
+		$original_slug = get_post_field( 'post_name', $original_id );
+
+		if ( $original_slug && self::product_has_tab_meta( $product_id, $original_slug ) ) {
+			return $original_slug;
+		}
+
+		return $tab_slug;
+	}
+
+	/**
+	 * Whether the product has its own data saved for the tab slug.
+	 *
+	 * @param int    $product_id The product ID.
+	 * @param string $tab_slug   The tab slug.
+	 *
+	 * @return bool
+	 */
+	private static function product_has_tab_meta( $product_id, $tab_slug ) {
+		return metadata_exists( 'post', $product_id, '_wpt_override_' . $tab_slug ) || metadata_exists( 'post', $product_id, '_wpt_field_' . $tab_slug );
+	}
+
+	/**
 	 * Get plugin option.
 	 *
 	 * @since 1.0.0

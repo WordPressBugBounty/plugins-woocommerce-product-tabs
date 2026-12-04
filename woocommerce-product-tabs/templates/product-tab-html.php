@@ -34,7 +34,7 @@ defined( 'ABSPATH' ) || exit;
 
 			if ( $show === false ) {
 				unset( $tab );
-			} elseif ( defined( 'ICL_SITEPRESS_VERSION' ) && strlen( $tab_lang['language_code'] ) > 0 && $lang !== $tab_lang['language_code'] ) {
+			} elseif ( defined( 'ICL_SITEPRESS_VERSION' ) && is_array( $tab_lang ) && ! empty( $tab_lang['language_code'] ) && $lang !== $tab_lang['language_code'] ) {
 				unset( $tab );
 			} else {
 

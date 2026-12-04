@@ -132,7 +132,7 @@ class Settings_Page implements Standard_Service, Registerable, Conditional {
 	}
 
 	function register_plugin_option_fields() {
-		register_setting( 'wpt_group', 'wpt_options', 'validate_plugin_options' );
+		register_setting( 'wpt_group', 'wpt_options' );
 		add_settings_section( 'wpt_option_section', __( 'Tab options', 'woocommerce-product-tabs' ), [], 'wpt-options' );
 		add_settings_field( 'disable_content_filter', __( 'Page builder support', 'woocommerce-product-tabs' ), [ $this, 'disable_content_filter' ], 'wpt-options', 'wpt_option_section' );
 		add_settings_field(

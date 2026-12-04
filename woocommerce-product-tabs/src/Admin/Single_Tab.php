@@ -213,8 +213,7 @@ class Single_Tab implements Registerable, Standard_Service {
 			return;
 		}
 		// priority
-		$priority = $_POST['_wpt_option_priority'];
-		$priority = absint( $priority );
+		$priority = isset( $_POST['_wpt_option_priority'] ) ? absint( $_POST['_wpt_option_priority'] ) : 0;
 
 		global $wpdb;
 		$sql = $wpdb->prepare(

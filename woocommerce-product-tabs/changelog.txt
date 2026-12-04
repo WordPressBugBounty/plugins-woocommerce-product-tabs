@@ -1,3 +1,13 @@
+= 2.1.17 =
+Release date 03 December 2026
+
+* Fix: WPML compatibility: translated tabs now show the product's own tab content and the translated default content.
+* Fix: WPML compatibility: the category limit of a tab now applies to its translations.
+* Fix: WPML compatibility: tabs are now found by ID instead of slug.
+* Fix: Prevent a PHP warning when the tab priority is missing from the saved data.
+* Fix: Removed an invalid sanitize callback from the settings registration.
+* Dev: Tested up to the latest WordPress and WooCommerce version.
+
 = 2.1.16 =
 Release date 20 October 2026
 

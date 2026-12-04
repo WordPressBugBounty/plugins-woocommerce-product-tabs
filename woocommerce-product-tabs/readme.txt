@@ -4,8 +4,8 @@ Contributors: barn2media
 Tags: product tabs for woocommerce, woocommerce custom tabs, woocommerce tabs, woocommerce tab manager, woocommerce tabs plugin
 Requires PHP: 7.4
 Requires at least: 6.1
-Tested up to: 7.1.3
-Stable tag: 2.1.16
+Tested up to: 7.1.5
+Stable tag: 2.1.17
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Donate link: https://barn2.com
@@ -130,10 +130,14 @@ Please report any security bugs through the [Patchstack Vulnerability Disclosure
 
 == Changelog ==
 
-= 2.1.16 =
-Release date 20 October 2026
+= 2.1.17 =
+Release date 03 December 2026
 
-* Dev: Updated the internal libraries and tested up to the latest WooCommerce version
-* Dev: Added the Black Friday sale banner
+* Fix: WPML compatibility: translated tabs now show the product's own tab content and the translated default content.
+* Fix: WPML compatibility: the category limit of a tab now applies to its translations.
+* Fix: WPML compatibility: tabs are now found by ID instead of slug.
+* Fix: Prevent a PHP warning when the tab priority is missing from the saved data.
+* Fix: Removed an invalid sanitize callback from the settings registration.
+* Dev: Tested up to the latest WordPress and WooCommerce version.
 
 See changelog.txt for more details.

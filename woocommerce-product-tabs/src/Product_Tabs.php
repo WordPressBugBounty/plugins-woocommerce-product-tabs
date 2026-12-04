@@ -57,9 +57,10 @@ class Product_Tabs implements Registerable, Standard_Service {
 		$wpt_tabs = [];
 		foreach ( $this->product_tabs_list as $key => $prd ) {
 			$wpt_tabs[ $key ]['id']                  = $prd->post_name;
+			$wpt_tabs[ $key ]['tab_id']              = $prd->ID;
 			$wpt_tabs[ $key ]['title']               = esc_attr( $prd->post_title );
 			$wpt_tabs[ $key ]['priority']            = esc_attr( $prd->menu_order );
-			$wpt_tabs[ $key ]['conditions_category'] = get_post_meta( $prd->ID, '_wpt_conditions_category', true );
+			$wpt_tabs[ $key ]['conditions_category'] = Util::get_tab_condition_categories( $prd->ID );
 			$wpt_tabs[ $key ]['display_globally']    = esc_attr( Util::is_tab_global( $prd->ID ) );
 		}
 
@@ -72,6 +73,7 @@ class Product_Tabs implements Registerable, Standard_Service {
 				$tab_temp['title']    = $tab['title'];
 				$tab_temp['priority'] = $tab['priority'];
 				$tab_temp['callback'] = [ $this, 'callback' ];
+				$tab_temp['tab_id']   = isset( $tab['tab_id'] ) ? $tab['tab_id'] : 0;
 				$tabs[ $tab['id'] ]   = $tab_temp;
 			}
 		}
@@ -88,7 +90,7 @@ class Product_Tabs implements Registerable, Standard_Service {
 			foreach ( $tabs as $tab_key => $tab ) {
 				$key = $tab['id'];
 
-				$tab_post = get_page_by_path( $key, OBJECT, 'woo_product_tab' );
+				$tab_post = Util::get_tab_post( $key, isset( $tab['tab_id'] ) ? $tab['tab_id'] : 0 );
 
 				if ( ! empty( $tab_post ) ) {
 
@@ -96,8 +98,10 @@ class Product_Tabs implements Registerable, Standard_Service {
 
 					$content_to_show = $tab_default_value;
 
-					if ( Util::is_tab_overridden( $key, $product->get_id() ) ) {
-						$tab_value = get_post_meta( $product->get_id(), '_wpt_field_' . $key, true );
+					$meta_slug = Util::get_product_meta_tab_slug( $tab_post, $product->get_id() );
+
+					if ( Util::is_tab_overridden( $meta_slug, $product->get_id() ) ) {
+						$tab_value = get_post_meta( $product->get_id(), '_wpt_field_' . $meta_slug, true );
 						if ( ! empty( $tab_value ) ) {
 							$content_to_show = $tab_value;
 						}
@@ -127,18 +131,19 @@ class Product_Tabs implements Registerable, Standard_Service {
 	public function callback( $key, $tab ) {
 		global $product;
 
-		$tab_post = get_page_by_path( $key, OBJECT, 'woo_product_tab' );
+		$tab_post = Util::get_tab_post( $key, isset( $tab['tab_id'] ) ? $tab['tab_id'] : 0 );
 		if ( empty( $tab_post ) ) {
 			return;
 		}
 
-		$override_content = Util::is_tab_overridden( $key, $product->get_id() );
+		$meta_slug        = Util::get_product_meta_tab_slug( $tab_post, $product->get_id() );
+		$override_content = Util::is_tab_overridden( $meta_slug, $product->get_id() );
 
 		if ( ! $override_content ) {
 			// Display default tab content.
 			echo $this->get_filter_content( $tab_post->post_content );
 		} else {
-			$tab_value = get_post_meta( $product->get_id(), '_wpt_field_' . $key, true );
+			$tab_value = get_post_meta( $product->get_id(), '_wpt_field_' . $meta_slug, true );
 			echo $this->get_filter_content( $tab_value );
 		}
 	}
